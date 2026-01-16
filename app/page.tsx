@@ -6,47 +6,49 @@ export default function Home() {
     <>
       <Navbar />
       {/* HERO SEC */}
-      <section className="hero">
-        <div className="hero-inner">
-
+      <section className="nn-hero">
+        {/* Background image */}
+        <div className="nn-hero-bg" />
+        <div className="nn-hero-inner">
           {/* LEFT CONTENT */}
-          <div className="hero-left">
+          <div className="nn-hero-content">
+            <span className="nn-badge">Build • Manage • Scale</span>
             <h1>
-              Do business in the world's busiest market,
-              <br />the internet.
+              Create &amp; manage your online store
+              <br />
+              <span>from one powerful admin platform</span>
             </h1>
-
-            <div className="hero-actions">
-              <button className="btn-primary">Sign up - it's free</button>
-              <button className="btn-outline">Schedule a free demo</button>
+            <p>
+              Launch stores, manage products, track orders, accept payments, and grow
+              your business — all from a single dashboard.
+            </p>
+            <div className="nn-hero-actions">
+              <a href="#" className="nn-btn-primary">
+                Create Your Store
+              </a>
+              <a href="#" className="nn-btn-secondary">
+                View Admin Demo
+              </a>
             </div>
-
-            {/* TESTIMONIAL BOX */}
-            <div className="hero-testimonial">
-              <div className="testimonial-text">
-                <p>
-                  “NickName Commerce is an excellent ecommerce platform for our growth.
-                  It's a world-class product at an affordable price.”
-                </p>
-                <strong>Ram Kumar Rajendran</strong>
-                <span>Director, JFA</span>
-              </div>
-
-              <div className="testimonial-stats">
-                <div><b>18,000</b><span>SKUs listed</span></div>
-                <div><b>7000 /pm</b><span>Unique visits</span></div>
-                <div><b>70%</b><span>Growth</span></div>
-              </div>
+            <div className="nn-hero-note">
+              🚀 Store Live • Orders • Payments • Delivery
             </div>
           </div>
-
-          {/* RIGHT IMAGE */}
-          <div className="hero-right">
-            <img src="/images/nowner.jpg" alt="Customer" />
+          {/* RIGHT VISUALS */}
+          <div className="nn-hero-visuals">
+            <img
+              src="/images/hero-img.png"
+              alt="Admin Dashboard"
+              className="nn-dashboard"
+            />
+            <img src="/images/Gphone1.jpg" alt="Mobile App" className="nn-phone" />
           </div>
-
         </div>
       </section>
+
+
+
+
 
       {/* HERO SEC END */}
 
@@ -135,44 +137,51 @@ export default function Home() {
 
       {/* TEMPLATES SEC END*/}
 
-      <section className="nn-order-section">
-        <span className="nn-tag">Manage</span>
-        <h2>
-          Your entire order cycle, <span>automated</span>
+      <section className="flow-section">
+        <h2 className="flow-title">
+          Your entire order cycle,
+          <span>automated</span>
         </h2>
-
-        <div className="nn-order-grid">
-          <div className="nn-order-card">
-            <div className="nn-icon">🛒</div>
-            <h3>Order placed</h3>
-            <p>Customers place orders seamlessly from your store.</p>
+        <div className="flow-row">
+          <div className="flow-card user">
+            <div className="icon">👤</div>
+            <h4>Customer</h4>
+            <p>Places an order</p>
           </div>
-
-          <div className="nn-order-card">
-            <div className="nn-icon">💳</div>
-            <h3>Payments received</h3>
-            <p>Secure payments processed instantly.</p>
+          <span className="flow-arrow">➜</span>
+          <div className="flow-card">
+            <div className="icon">🛒</div>
+            <h4>Order Placed</h4>
+            <p>Order captured online</p>
           </div>
-
-          <div className="nn-order-card">
-            <div className="nn-icon">📦</div>
-            <h3>Order fulfilled</h3>
-            <p>Inventory updates and shipping begin automatically.</p>
+          <span className="flow-arrow">➜</span>
+          <div className="flow-card admin">
+            <div className="icon">🧑‍💻</div>
+            <h4>Admin Dashboard</h4>
+            <p>Manage orders &amp; users</p>
           </div>
-
-          <div className="nn-order-card">
-            <div className="nn-icon">🚚</div>
-            <h3>Delivered</h3>
-            <p>Products reach customers on time.</p>
+          <span className="flow-arrow">➜</span>
+          <div className="flow-card">
+            <div className="icon">💳</div>
+            <h4>Payments</h4>
+            <p>Secure &amp; instant</p>
           </div>
-
-          <div className="nn-order-card highlight">
-            <div className="nn-icon">❤️</div>
-            <h3>Happy customers</h3>
-            <p>Delight customers and grow your business.</p>
+          <span className="flow-arrow">➜</span>
+          <div className="flow-card">
+            <div className="icon">🚚</div>
+            <h4>Fulfillment</h4>
+            <p>Inventory &amp; shipping</p>
+          </div>
+          <span className="flow-arrow">➜</span>
+          <div className="flow-card success">
+            <div className="icon">❤️</div>
+            <h4>Happy Customers</h4>
+            <p>Fast delivery &amp; trust</p>
           </div>
         </div>
       </section>
+
+
 
 
 
@@ -220,58 +229,52 @@ export default function Home() {
 
       {/* ORDER FLOW SECTION END */}
 
-      <section className="nn-sell">
-        <div className="nn-sell-wrap">
 
-          {/* LEFT */}
-          <div className="nn-sell-cards">
-
-            <div className="nn-sell-head">
-              <h2>Sell smarter, not harder</h2>
-              <p>Here's why NickName Commerce is the next big thing in the market.</p>
-            </div>
-
-            <div className="nn-card-row">
-              <div className="nn-card analytics">
-                <img src="/images/set2.png" alt="Template 9" />
-                <h4>Smart analytics</h4>
-                <p>Make data-driven choices with insights.</p>
-              </div>
-
-              <div className="nn-card payments active">
-                <img src="/images/set.png" alt="Template 9" />
-                <h4>Secure payments</h4>
-                <p>Razorpay, Paytm & Stripe supported.</p>
-              </div>
-
-              <div className="nn-card marketing">
-                <img src="/images/set3.png" alt="Template 9" />
-                <h4>Effortless marketing</h4>
-                <p>SEO & campaigns built-in.</p>
-              </div>
-            </div>
-
-            <div className="nn-card wide operations">
-              <img src="/images/set.png" alt="Template 9" />
-              <h4>Streamlined operations</h4>
-              <p>Orders, inventory & shipping in one place.</p>
-            </div>
-
-            <div className="nn-card wide mobile">
-              <img src="/images/set2.png" alt="Template 9" />
-              <h4>Mobile-ready sites</h4>
-              <p>Perfect experience across all devices.</p>
-            </div>
-
+      <section className="sell-section">
+        <div className="sell-header">
+          <h2>Sell smarter, not harder</h2>
+          <p>Here's why NickName Commerce is the next big thing in the market.</p>
+        </div>
+        <div className="sell-grid">
+          {/* Card 1 */}
+          <div className="sell-card">
+            <img src="/images/set.png" alt="Smart analytics" />
+            <h3>Smart analytics</h3>
+            <p>Make data-driven decisions with insights into sales and customers.</p>
           </div>
-
-          {/* RIGHT */}
-          <div className="nn-sell-phone">
-            <img src="/images/phone1.png" className="nn-phone" />
+          {/* Card 2 (Highlight) */}
+          <div className="sell-card highlight">
+            <img src="/images/set3.png" alt="Secure payments" />
+            <h3>Secure payments</h3>
+            <p>Accept Razorpay, Paytm &amp; Stripe with fast and secure checkout.</p>
           </div>
-
+          {/* Card 3 */}
+          <div className="sell-card">
+            <img src="/images/set2.png" alt="Marketing" />
+            <h3>Effortless marketing</h3>
+            <p>Run promotions and SEO campaigns without extra tools.</p>
+          </div>
+          {/* Card 4 */}
+          <div className="sell-card">
+            <img src="/images/set3.png" alt="Operations" />
+            <h3>Streamlined operations</h3>
+            <p>Track orders, manage inventory and shipping from one dashboard.</p>
+          </div>
+          {/* Card 5 */}
+          <div className="sell-card">
+            <img src="/images/set.png" alt="Mobile ready" />
+            <h3>Mobile-ready sites</h3>
+            <p>Your store looks perfect on mobile, tablet and desktop.</p>
+          </div>
+        </div>
+        <div className="sell-footer">
+          <button>Create a store</button>
         </div>
       </section>
+
+
+
+      {/* SELL SMARTER SECTION END */}
 
 
 
