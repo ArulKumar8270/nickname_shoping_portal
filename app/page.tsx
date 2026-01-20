@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Navbar from "./Components/navbar";
+import ContactForm from "./Components/ContactForm";
 
 export default function Home() {
   return (
@@ -23,10 +24,10 @@ export default function Home() {
               your business — all from a single dashboard.
             </p>
             <div className="nn-hero-actions">
-              <a href="#" className="nn-btn-primary">
+              <a href="#contact" className="nn-btn-primary" aria-label="Create your online store">
                 Create Your Store
               </a>
-              <a href="#" className="nn-btn-secondary">
+              <a href="#admin" className="nn-btn-secondary" aria-label="View admin dashboard demo">
                 View Admin Demo
               </a>
             </div>
@@ -36,12 +37,22 @@ export default function Home() {
           </div>
           {/* RIGHT VISUALS */}
           <div className="nn-hero-visuals">
-            <img
+            {/* <img
               src="/images/hero-img.png"
-              alt="Admin Dashboard"
+              alt="NickName Commerce Admin Dashboard - Manage your online store from one powerful platform"
               className="nn-dashboard"
+              loading="eager"
+              width={800}
+              height={600}
+            /> */}
+            <img 
+              src="/images/Gphone1.jpg" 
+              alt="NickName Commerce Mobile App - Access your store on the go" 
+              className="nn-phone"
+              loading="lazy"
+              width={400}
+              height={600}
             />
-            <img src="/images/Gphone1.jpg" alt="Mobile App" className="nn-phone" />
           </div>
         </div>
       </section>
@@ -74,31 +85,31 @@ export default function Home() {
             <div className="nn-template-card">
               <div className="nn-template-grid">
                 <div className="nn-template-item">
-                  <img src="/images/set.png" alt="Template 1" />
+                  <img src="/images/set.png" alt="Ecommerce store template - Modern design for online stores" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set2.png" alt="Template 2" />
+                  <img src="/images/set2.png" alt="Ecommerce store template - Professional layout for businesses" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set3.png" alt="Template 3" />
+                  <img src="/images/set3.png" alt="Ecommerce store template - Customizable theme for online shops" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set2.png" alt="Template 4" />
+                  <img src="/images/set2.png" alt="Ecommerce store template - Responsive design for all devices" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set.png" alt="Template 5" />
+                  <img src="/images/set.png" alt="Ecommerce store template - Beautiful storefront design" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set3.png" alt="Template 6" />
+                  <img src="/images/set3.png" alt="Ecommerce store template - Mobile-friendly store design" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set3.png" alt="Template 7" />
+                  <img src="/images/set3.png" alt="Ecommerce store template - Conversion-optimized layout" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set.png" alt="Template 8" />
+                  <img src="/images/set.png" alt="Ecommerce store template - Professional ecommerce design" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set2.png" alt="Template 9" />
+                  <img src="/images/set2.png" alt="Ecommerce store template - Modern online store theme" loading="lazy" />
                 </div>
               </div>
             </div>
@@ -137,44 +148,44 @@ export default function Home() {
 
       {/* TEMPLATES SEC END*/}
 
-      <section className="flow-section">
-        <h2 className="flow-title">
+      <section className="flow-section" aria-labelledby="flow-title">
+        <h2 className="flow-title" id="flow-title">
           Your entire order cycle,
           <span>automated</span>
         </h2>
-        <div className="flow-row">
-          <div className="flow-card user">
-            <div className="icon">👤</div>
+        <div className="flow-row" role="list" aria-label="Order processing workflow">
+          <div className="flow-card user" role="listitem">
+            <div className="icon" aria-hidden="true">👤</div>
             <h4>Customer</h4>
             <p>Places an order</p>
           </div>
-          <span className="flow-arrow">➜</span>
-          <div className="flow-card">
-            <div className="icon">🛒</div>
+          <span className="flow-arrow" aria-hidden="true">➜</span>
+          <div className="flow-card" role="listitem">
+            <div className="icon" aria-hidden="true">🛒</div>
             <h4>Order Placed</h4>
             <p>Order captured online</p>
           </div>
-          <span className="flow-arrow">➜</span>
-          <div className="flow-card admin">
-            <div className="icon">🧑‍💻</div>
+          <span className="flow-arrow" aria-hidden="true">➜</span>
+          <div className="flow-card admin" role="listitem">
+            <div className="icon" aria-hidden="true">🧑‍💻</div>
             <h4>Admin Dashboard</h4>
             <p>Manage orders &amp; users</p>
           </div>
-          <span className="flow-arrow">➜</span>
-          <div className="flow-card">
-            <div className="icon">💳</div>
+          <span className="flow-arrow" aria-hidden="true">➜</span>
+          <div className="flow-card" role="listitem">
+            <div className="icon" aria-hidden="true">💳</div>
             <h4>Payments</h4>
             <p>Secure &amp; instant</p>
           </div>
-          <span className="flow-arrow">➜</span>
-          <div className="flow-card">
-            <div className="icon">🚚</div>
+          <span className="flow-arrow" aria-hidden="true">➜</span>
+          <div className="flow-card" role="listitem">
+            <div className="icon" aria-hidden="true">🚚</div>
             <h4>Fulfillment</h4>
             <p>Inventory &amp; shipping</p>
           </div>
-          <span className="flow-arrow">➜</span>
-          <div className="flow-card success">
-            <div className="icon">❤️</div>
+          <span className="flow-arrow" aria-hidden="true">➜</span>
+          <div className="flow-card success" role="listitem">
+            <div className="icon" aria-hidden="true">❤️</div>
             <h4>Happy Customers</h4>
             <p>Fast delivery &amp; trust</p>
           </div>
@@ -236,39 +247,33 @@ export default function Home() {
           <p>Here's why NickName Commerce is the next big thing in the market.</p>
         </div>
         <div className="sell-grid">
-          {/* Card 1 */}
-          <div className="sell-card">
-            <img src="/images/set.png" alt="Smart analytics" />
-            <h3>Smart analytics</h3>
-            <p>Make data-driven decisions with insights into sales and customers.</p>
-          </div>
           {/* Card 2 (Highlight) */}
-          <div className="sell-card highlight">
-            <img src="/images/set3.png" alt="Secure payments" />
+          <div className="sell-card ">
+            <img src="/images/set3.png" alt="Secure payment gateway integration - Razorpay, Paytm, and Stripe support" loading="lazy" />
             <h3>Secure payments</h3>
             <p>Accept Razorpay, Paytm &amp; Stripe with fast and secure checkout.</p>
           </div>
           {/* Card 3 */}
-          <div className="sell-card">
-            <img src="/images/set2.png" alt="Marketing" />
+          <div className="sell-card highlight">
+            <img src="/images/set2.png" alt="Marketing tools and SEO features for online stores" loading="lazy" />
             <h3>Effortless marketing</h3>
             <p>Run promotions and SEO campaigns without extra tools.</p>
           </div>
           {/* Card 4 */}
           <div className="sell-card">
-            <img src="/images/set3.png" alt="Operations" />
+            <img src="/images/set3.png" alt="Order management and inventory tracking dashboard" loading="lazy" />
             <h3>Streamlined operations</h3>
             <p>Track orders, manage inventory and shipping from one dashboard.</p>
           </div>
           {/* Card 5 */}
           <div className="sell-card">
-            <img src="/images/set.png" alt="Mobile ready" />
+            <img src="/images/set.png" alt="Responsive mobile-ready ecommerce website design" loading="lazy" />
             <h3>Mobile-ready sites</h3>
             <p>Your store looks perfect on mobile, tablet and desktop.</p>
           </div>
         </div>
         <div className="sell-footer">
-          <button>Create a store</button>
+          <button aria-label="Start creating your online store">Create a store</button>
         </div>
       </section>
 
@@ -353,46 +358,64 @@ export default function Home() {
 
       {/* FEATURES SECTION END */}
 
+      {/* CONTACT FORM SECTION */}
+      <section className="nn-contact-section" id="contact">
+        <div className="nn-contact-container">
+          <div className="nn-contact-header">
+            <span className="nn-contact-tag">Get in Touch</span>
+            <h2>Contact Us</h2>
+            <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+          </div>
+          <ContactForm />
+        </div>
+      </section>
+
 
       {/* FAQ SECTION */}
-      <section className="nn-faq-section" id="faq">
+      <section className="nn-faq-section" id="faq" aria-labelledby="faq-title">
         <div className="nn-faq-container">
-          <h2 className="nn-faq-title">Frequently Asked Questions</h2>
+          <h2 className="nn-faq-title" id="faq-title">Frequently Asked Questions</h2>
 
-          <div className="nn-faq-list">
+          <div className="nn-faq-list" itemScope itemType="https://schema.org/FAQPage">
 
-            <details className="nn-faq-item" open>
-              <summary>
+            <details className="nn-faq-item" open itemScope itemType="https://schema.org/Question">
+              <summary itemProp="name">
                 <span>How easy is it to build an online store?</span>
-                <i className="nn-faq-icon">−</i>
+                <i className="nn-faq-icon" aria-hidden="true">−</i>
               </summary>
-              <div className="nn-faq-content">
-                NickName Commerce is designed to be beginner-friendly.
-                Our drag-and-drop builder, ready templates, and automation
-                tools help you launch your store quickly without coding.
+              <div className="nn-faq-content" itemScope itemType="https://schema.org/Answer" itemProp="acceptedAnswer">
+                <div itemProp="text">
+                  NickName Commerce is designed to be beginner-friendly.
+                  Our drag-and-drop builder, ready templates, and automation
+                  tools help you launch your store quickly without coding.
+                </div>
               </div>
             </details>
 
-            <details className="nn-faq-item">
-              <summary>
+            <details className="nn-faq-item" itemScope itemType="https://schema.org/Question">
+              <summary itemProp="name">
                 <span>Does NickName Commerce provide customer support?</span>
-                <i className="nn-faq-icon">+</i>
+                <i className="nn-faq-icon" aria-hidden="true">+</i>
               </summary>
-              <div className="nn-faq-content">
-                Yes. We provide email, chat, and priority support to help
-                you resolve issues quickly and keep your business running.
+              <div className="nn-faq-content" itemScope itemType="https://schema.org/Answer" itemProp="acceptedAnswer">
+                <div itemProp="text">
+                  Yes. We provide email, chat, and priority support to help
+                  you resolve issues quickly and keep your business running.
+                </div>
               </div>
             </details>
 
-            <details className="nn-faq-item">
-              <summary>
+            <details className="nn-faq-item" itemScope itemType="https://schema.org/Question">
+              <summary itemProp="name">
                 <span>How secure is NickName Commerce?</span>
-                <i className="nn-faq-icon">+</i>
+                <i className="nn-faq-icon" aria-hidden="true">+</i>
               </summary>
-              <div className="nn-faq-content">
-                We follow industry-grade security practices including
-                SSL encryption, secure payments, role-based access, and
-                regular audits.
+              <div className="nn-faq-content" itemScope itemType="https://schema.org/Answer" itemProp="acceptedAnswer">
+                <div itemProp="text">
+                  We follow industry-grade security practices including
+                  SSL encryption, secure payments, role-based access, and
+                  regular audits.
+                </div>
               </div>
             </details>
 
@@ -404,75 +427,7 @@ export default function Home() {
 
 
 
-
-      {/* PRICING SECTION */}
-      <section className="nn-pricing-section" id="pricing">
-        <div className="nn-pricing-container">
-
-          <div className="nn-pricing-header">
-            <span className="nn-pricing-tag">Pricing</span>
-            <h2>Simple, transparent pricing</h2>
-            <p>No hidden charges. Choose a plan that fits your business.</p>
-          </div>
-
-          <div className="nn-pricing-grid">
-
-            {/* BASIC */}
-            <div className="nn-pricing-card">
-              <h3>Starter</h3>
-              <p className="nn-price">
-                ₹999 <span>/ month</span>
-              </p>
-              <ul>
-                <li>✔ 1 Store</li>
-                <li>✔ 50 Products</li>
-                <li>✔ Basic Analytics</li>
-                <li>✔ Email Support</li>
-              </ul>
-              <button className="nn-pricing-btn">Get Started</button>
-            </div>
-
-            {/* POPULAR */}
-            <div className="nn-pricing-card nn-popular">
-              <div className="nn-badge">Most Popular</div>
-              <h3>Professional</h3>
-              <p className="nn-price">
-                ₹2499 <span>/ month</span>
-              </p>
-              <ul>
-                <li>✔ 3 Stores</li>
-                <li>✔ Unlimited Products</li>
-                <li>✔ Advanced Analytics</li>
-                <li>✔ Payments & Automation</li>
-                <li>✔ Priority Support</li>
-              </ul>
-              <button className="nn-pricing-btn nn-primary">
-                Start Free Trial
-              </button>
-            </div>
-
-            {/* ENTERPRISE */}
-            <div className="nn-pricing-card">
-              <h3>Enterprise</h3>
-              <p className="nn-price">
-                Custom
-              </p>
-              <ul>
-                <li>✔ Unlimited Stores</li>
-                <li>✔ Dedicated Manager</li>
-                <li>✔ Custom Integrations</li>
-                <li>✔ SLA Support</li>
-              </ul>
-              <button className="nn-pricing-btn">Contact Sales</button>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* PRICING SECTION END */}
-
-
+      {/* CONTACT FORM SECTION END */}
 
       {/* CTA SECTION */}
       <section className="nn-cta-section">
@@ -487,7 +442,7 @@ export default function Home() {
             business with the internet?
           </h2>
 
-          <button className="nn-cta-btn">
+          <button className="nn-cta-btn" aria-label="Create your online store now">
             Create a store
           </button>
 
@@ -506,7 +461,7 @@ export default function Home() {
             {/* BRAND */}
             <div className="nn-footer-brand">
               <div className="nn-footer-logo">
-                <img src="/images/logo.png" alt="NickName Logo" />
+                <img src="/images/logo.png" alt="NickName Infotech Logo - Ecommerce Platform" width={48} height={48} />
                 <span>NickName</span>
               </div>
               <p>
@@ -518,26 +473,26 @@ export default function Home() {
             {/* LINKS */}
             <div className="nn-footer-links">
               <h4>Product</h4>
-              <a href="#features">Features</a>
-              <a href="#pricing">Pricing</a>
-              <a href="#admin">Admin</a>
-              <a href="#faq">FAQ</a>
+              <a href="#features" aria-label="View Features">Features</a>
+              <a href="#contact" aria-label="View Contact Form">Contact</a>
+              <a href="#admin" aria-label="Learn about Admin Panel">Admin</a>
+              <a href="#faq" aria-label="View Frequently Asked Questions">FAQ</a>
             </div>
 
             <div className="nn-footer-links">
               <h4>Company</h4>
-              <a href="#">About</a>
-              <a href="#">Careers</a>
-              <a href="#">Contact</a>
-              <a href="#">Partners</a>
+              <a href="#about" aria-label="About NickName Infotech">About</a>
+              <a href="#careers" aria-label="Career Opportunities">Careers</a>
+              <a href="#contact" aria-label="Contact Us">Contact</a>
+              <a href="#partners" aria-label="Partner with Us">Partners</a>
             </div>
 
             <div className="nn-footer-links">
               <h4>Support</h4>
-              <a href="#">Help Center</a>
-              <a href="#">Documentation</a>
-              <a href="#">Privacy Policy</a>
-              <a href="#">Terms of Service</a>
+              <a href="#help" aria-label="Help Center">Help Center</a>
+              <a href="#docs" aria-label="Documentation">Documentation</a>
+              <a href="#privacy" aria-label="Privacy Policy">Privacy Policy</a>
+              <a href="#terms" aria-label="Terms of Service">Terms of Service</a>
             </div>
 
           </div>

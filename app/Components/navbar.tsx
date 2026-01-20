@@ -1,24 +1,21 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 
 export default function Navbar() {
     return (
-        <nav className="navbar navbar-expand-lg nn-navbar fixed-top">
+        <nav className="navbar navbar-expand-lg nn-navbar fixed-top topnav-bar">
             <div className="container">
 
                 {/* LOGO */}
                 <Link href="/" className="navbar-brand d-flex align-items-center gap-3 nn-logo-wrap">
-                    <Image
+                    <img
                         src="/images/logo.png"
                         alt="NickName Infotech"
-                        width={48}
-                        height={48}
-                        priority
                         className="nn-logo-img"
+                        loading="eager"
                     />
-                    <span className="nn-brand-text">NickName</span>
+                    {/* <span className="nn-brand-text">Nickname Portal</span> */}
                 </Link>
 
                 {/* TOGGLER */}
@@ -43,7 +40,7 @@ export default function Navbar() {
                         </li>
 
                         <li className="nav-item">
-                            <a className="nav-link nn-nav-link" href="#pricing">Pricing</a>
+                            <a className="nav-link nn-nav-link" href="#contact">Contact</a>
                         </li>
 
                         <li className="nav-item">
