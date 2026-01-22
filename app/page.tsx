@@ -85,31 +85,31 @@ export default function Home() {
             <div className="nn-template-card">
               <div className="nn-template-grid">
                 <div className="nn-template-item">
-                  <img src="/images/set.png" alt="Ecommerce store template - Modern design for online stores" loading="lazy" />
+                  <img src="/images/1.png" alt="Ecommerce store template - Modern design for online stores" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set2.png" alt="Ecommerce store template - Professional layout for businesses" loading="lazy" />
+                  <img src="/images/2.png" alt="Ecommerce store template - Professional layout for businesses" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set3.png" alt="Ecommerce store template - Customizable theme for online shops" loading="lazy" />
+                  <img src="/images/3.png" alt="Ecommerce store template - Customizable theme for online shops" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set2.png" alt="Ecommerce store template - Responsive design for all devices" loading="lazy" />
+                  <img src="/images/4.png" alt="Ecommerce store template - Responsive design for all devices" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set.png" alt="Ecommerce store template - Beautiful storefront design" loading="lazy" />
+                  <img src="/images/5.png" alt="Ecommerce store template - Beautiful storefront design" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set3.png" alt="Ecommerce store template - Mobile-friendly store design" loading="lazy" />
+                  <img src="/images/6.png" alt="Ecommerce store template - Mobile-friendly store design" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set3.png" alt="Ecommerce store template - Conversion-optimized layout" loading="lazy" />
+                  <img src="/images/7.png" alt="Ecommerce store template - Conversion-optimized layout" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set.png" alt="Ecommerce store template - Professional ecommerce design" loading="lazy" />
+                  <img src="/images/8.png" alt="Ecommerce store template - Professional ecommerce design" loading="lazy" />
                 </div>
                 <div className="nn-template-item">
-                  <img src="/images/set2.png" alt="Ecommerce store template - Modern online store theme" loading="lazy" />
+                  <img src="/images/9.png" alt="Ecommerce store template - Modern online store theme" loading="lazy" />
                 </div>
               </div>
             </div>
@@ -249,25 +249,25 @@ export default function Home() {
         <div className="sell-grid">
           {/* Card 2 (Highlight) */}
           <div className="sell-card ">
-            <img src="/images/set3.png" alt="Secure payment gateway integration - Razorpay, Paytm, and Stripe support" loading="lazy" />
+            <img src="/images/1.png" alt="Secure payment gateway integration - Razorpay, Paytm, and Stripe support" loading="lazy" />
             <h3>Secure payments</h3>
             <p>Accept Razorpay, Paytm &amp; Stripe with fast and secure checkout.</p>
           </div>
           {/* Card 3 */}
           <div className="sell-card highlight">
-            <img src="/images/set2.png" alt="Marketing tools and SEO features for online stores" loading="lazy" />
+            <img src="/images/2.png" alt="Marketing tools and SEO features for online stores" loading="lazy" />
             <h3>Effortless marketing</h3>
             <p>Run promotions and SEO campaigns without extra tools.</p>
           </div>
           {/* Card 4 */}
           <div className="sell-card">
-            <img src="/images/set3.png" alt="Order management and inventory tracking dashboard" loading="lazy" />
+            <img src="/images/3.png" alt="Order management and inventory tracking dashboard" loading="lazy" />
             <h3>Streamlined operations</h3>
             <p>Track orders, manage inventory and shipping from one dashboard.</p>
           </div>
           {/* Card 5 */}
           <div className="sell-card">
-            <img src="/images/set.png" alt="Responsive mobile-ready ecommerce website design" loading="lazy" />
+            <img src="/images/4.png" alt="Responsive mobile-ready ecommerce website design" loading="lazy" />
             <h3>Mobile-ready sites</h3>
             <p>Your store looks perfect on mobile, tablet and desktop.</p>
           </div>

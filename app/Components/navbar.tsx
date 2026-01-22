@@ -52,11 +52,10 @@ export default function Navbar() {
                         </li>
 
                         <li className="nav-item ms-lg-3">
-                            <a href="#get-started" className="nn-btn-primary">
+                            <a href="#contact" className="nn-btn-primary">
                                 Get Started
                             </a>
                         </li>
-
                     </ul>
                 </div>
             </div>
