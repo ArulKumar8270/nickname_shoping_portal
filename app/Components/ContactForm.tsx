@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 interface FormData {
   crmDate: string;
@@ -11,6 +11,76 @@ interface FormData {
   location: string;
   status: string;
   notes: string;
+}
+
+type FormErrors = Partial<Record<keyof FormData, string>>;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+
+function digitsOnly(value: string): string {
+  return value.replace(/\D/g, '');
+}
+
+function validateForm(data: FormData): FormErrors {
+  const errors: FormErrors = {};
+
+  const clientName = data.clientName.trim();
+  if (!clientName) {
+    errors.clientName = 'Company name is required.';
+  } else if (clientName.length < 2) {
+    errors.clientName = 'Company name must be at least 2 characters.';
+  } else if (clientName.length > 200) {
+    errors.clientName = 'Company name must be 200 characters or fewer.';
+  }
+
+  const contactPerson = data.contactPerson.trim();
+  if (!contactPerson) {
+    errors.contactPerson = 'Contact person is required.';
+  } else if (contactPerson.length < 2) {
+    errors.contactPerson = 'Name must be at least 2 characters.';
+  } else if (contactPerson.length > 120) {
+    errors.contactPerson = 'Name must be 120 characters or fewer.';
+  }
+
+  const phoneDigits = digitsOnly(data.phone);
+  if (!phoneDigits) {
+    errors.phone = 'Phone number is required.';
+  } else if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+    errors.phone = 'Enter a valid phone number (10–15 digits).';
+  }
+
+  const email = data.email.trim();
+  if (!email) {
+    errors.email = 'Email is required.';
+  } else if (!EMAIL_RE.test(email)) {
+    errors.email = 'Enter a valid email address.';
+  } else if (email.length > 254) {
+    errors.email = 'Email is too long.';
+  }
+
+  const location = data.location.trim();
+  if (!location) {
+    errors.location = 'Location is required.';
+  } else if (location.length < 2) {
+    errors.location = 'Location must be at least 2 characters.';
+  } else if (location.length > 200) {
+    errors.location = 'Location must be 200 characters or fewer.';
+  }
+
+  if (!data.crmDate?.trim()) {
+    errors.crmDate = 'Please choose a contact date.';
+  } else {
+    const d = new Date(data.crmDate + 'T12:00:00');
+    if (Number.isNaN(d.getTime())) {
+      errors.crmDate = 'Please enter a valid date.';
+    }
+  }
+
+  if (data.notes.length > 2000) {
+    errors.notes = 'Notes must be 2000 characters or fewer.';
+  }
+
+  return errors;
 }
 
 export default function ContactForm() {
@@ -25,6 +95,7 @@ export default function ContactForm() {
     notes: '',
   });
 
+  const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: 'success' | 'error' | null;
@@ -35,50 +106,117 @@ export default function ContactForm() {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+    const key = name as keyof FormData;
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
+    setErrors((prev) => {
+      if (!prev[key]) return prev;
+      const next = { ...prev, [key]: undefined };
+      delete next[key];
+      return next;
+    });
   };
+
+  const handleBlur = useCallback(
+    (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const name = e.target.name as keyof FormData;
+      const fieldErrors = validateForm(formData);
+      const msg = fieldErrors[name];
+      setErrors((prev) => {
+        if (msg) return { ...prev, [name]: msg };
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    },
+    [formData]
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    const validationErrors = validateForm(formData);
+    setErrors(validationErrors);
     setSubmitStatus({ type: null, message: '' });
 
+    if (Object.keys(validationErrors).length > 0) {
+      const order: (keyof FormData)[] = [
+        'clientName',
+        'contactPerson',
+        'phone',
+        'email',
+        'location',
+        'crmDate',
+        'notes',
+      ];
+      const firstKey = order.find((k) => validationErrors[k]);
+      if (firstKey) {
+        document.getElementById(String(firstKey))?.focus();
+      }
+      return;
+    }
+
+    setIsSubmitting(true);
+
     try {
-      // Get token from environment variable or use default
-      const token =
-        process.env.NEXT_PUBLIC_CRM_TOKEN ||
-        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiU2FsZXMiLCJpZCI6MzIsInVzZXJOYW1lIjoiU2FsZXNAMDA2IiwiZW1wbG95ZWVOYW1lIjoiU2FsZXMgUGVyc29uIiwiZW1wbG95ZWVJZCI6NiwiZGVzaWduYXRpb24iOiJTYWxlcyIsImRhdGVPZkpvaW5pbmciOiIyMDI2LTAxLTAxIiwiZGlzY2lwbGluZSI6IlNhbGVzIEVuZ2luZWVyIiwiZW1wbG95ZWVTdGF0dXMiOiJQZXJtYW5lbnQiLCJpYXQiOjE3Njg5MDExNDYsImV4cCI6MTc2ODk4NzU0Nn0.MoCwevKqLAkMU63PAGLg0EC_zlT6UrdnEme0i-k8Euk';
+      const companyCode =
+        process.env.NEXT_PUBLIC_CRM_COMPANY_CODE || 'NICKNAMEIN';
+      const apiKey = process.env.NEXT_PUBLIC_CRM_API_KEY;
+
+      if (!apiKey) {
+        throw new Error(
+          'Missing CRM API key. Set NEXT_PUBLIC_CRM_API_KEY in your environment.'
+        );
+      }
 
       const payload = {
-        ...formData,
-        tokensss: token,
+        clientName: formData.clientName.trim(),
+        contactPerson: formData.contactPerson.trim(),
+        phone: digitsOnly(formData.phone),
+        email: formData.email.trim().toLowerCase(),
+        location: formData.location.trim(),
+        notes: formData.notes.trim(),
+        from: 'Website',
+        status: formData.status || 'New',
       };
 
       const response = await fetch(
-        'https://nicknameinfo.net/timesheet/crm/create',
+        process.env.NEXT_PUBLIC_CRM_API_URL || 'http://localhost:10000/crm/public/create',
         {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
+            'x-company-code': companyCode,
+            'x-api-key': apiKey,
           },
           body: JSON.stringify(payload),
         }
       );
 
+      const result = await response.json().catch(() => null);
+
       if (!response.ok) {
-        throw new Error('Failed to submit form');
+        const serverMessage =
+          result?.Message || result?.message || 'Failed to submit form';
+        throw new Error(serverMessage);
       }
 
-      const result = await response.json();
+      if (!result || result?.Status !== 'Success') {
+        const serverMessage =
+          result?.Message || result?.message || 'Failed to create CRM lead';
+        throw new Error(serverMessage);
+      }
+
       setSubmitStatus({
         type: 'success',
-        message: 'Thank you! Your inquiry has been submitted successfully.',
+        message:
+          result?.Message ||
+          'Thank you! Your inquiry has been submitted successfully.',
       });
 
       // Reset form
+      setErrors({});
       setFormData({
         crmDate: new Date().toISOString().split('T')[0],
         clientName: '',
@@ -93,7 +231,9 @@ export default function ContactForm() {
       setSubmitStatus({
         type: 'error',
         message:
-          'Something went wrong. Please try again or contact us directly.',
+          error instanceof Error
+            ? error.message
+            : 'Something went wrong. Please try again or contact us directly.',
       });
       console.error('Form submission error:', error);
     } finally {
@@ -118,9 +258,21 @@ export default function ContactForm() {
               name="clientName"
               value={formData.clientName}
               onChange={handleChange}
-              required
+              onBlur={handleBlur}
+              autoComplete="organization"
+              maxLength={200}
               placeholder="Enter company name"
+              className={errors.clientName ? 'nn-input-invalid' : undefined}
+              aria-invalid={errors.clientName ? true : undefined}
+              aria-describedby={
+                errors.clientName ? 'clientName-error' : undefined
+              }
             />
+            {errors.clientName && (
+              <span id="clientName-error" className="nn-form-error" role="alert">
+                {errors.clientName}
+              </span>
+            )}
           </div>
 
           <div className="nn-form-group">
@@ -131,9 +283,21 @@ export default function ContactForm() {
               name="contactPerson"
               value={formData.contactPerson}
               onChange={handleChange}
-              required
+              onBlur={handleBlur}
+              autoComplete="name"
+              maxLength={120}
               placeholder="Enter contact person name"
+              className={errors.contactPerson ? 'nn-input-invalid' : undefined}
+              aria-invalid={errors.contactPerson ? true : undefined}
+              aria-describedby={
+                errors.contactPerson ? 'contactPerson-error' : undefined
+              }
             />
+            {errors.contactPerson && (
+              <span id="contactPerson-error" className="nn-form-error" role="alert">
+                {errors.contactPerson}
+              </span>
+            )}
           </div>
         </div>
 
@@ -146,13 +310,24 @@ export default function ContactForm() {
               name="phone"
               value={formData.phone}
               onChange={handleChange}
-              required
-              placeholder="Enter phone number"
-              pattern="[0-9]{10,15}"
-              aria-describedby="phone-hint"
+              onBlur={handleBlur}
+              autoComplete="tel"
+              inputMode="numeric"
+              maxLength={20}
+              placeholder="e.g. 9876543210"
+              className={errors.phone ? 'nn-input-invalid' : undefined}
+              aria-invalid={errors.phone ? true : undefined}
+              aria-describedby={
+                errors.phone ? 'phone-error phone-hint' : 'phone-hint'
+              }
             />
+            {errors.phone ? (
+              <span id="phone-error" className="nn-form-error" role="alert">
+                {errors.phone}
+              </span>
+            ) : null}
             <span id="phone-hint" className="nn-form-hint" aria-live="polite">
-              Enter a valid phone number (10-15 digits)
+              10–15 digits; spaces or dashes are OK
             </span>
           </div>
 
@@ -164,9 +339,19 @@ export default function ContactForm() {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              required
+              onBlur={handleBlur}
+              autoComplete="email"
+              maxLength={254}
               placeholder="Enter email address"
+              className={errors.email ? 'nn-input-invalid' : undefined}
+              aria-invalid={errors.email ? true : undefined}
+              aria-describedby={errors.email ? 'email-error' : undefined}
             />
+            {errors.email && (
+              <span id="email-error" className="nn-form-error" role="alert">
+                {errors.email}
+              </span>
+            )}
           </div>
         </div>
 
@@ -179,9 +364,21 @@ export default function ContactForm() {
               name="location"
               value={formData.location}
               onChange={handleChange}
-              required
+              onBlur={handleBlur}
+              autoComplete="address-level2"
+              maxLength={200}
               placeholder="Enter location"
+              className={errors.location ? 'nn-input-invalid' : undefined}
+              aria-invalid={errors.location ? true : undefined}
+              aria-describedby={
+                errors.location ? 'location-error' : undefined
+              }
             />
+            {errors.location && (
+              <span id="location-error" className="nn-form-error" role="alert">
+                {errors.location}
+              </span>
+            )}
           </div>
 
           <div className="nn-form-group">
@@ -192,8 +389,18 @@ export default function ContactForm() {
               name="crmDate"
               value={formData.crmDate}
               onChange={handleChange}
-              required
+              onBlur={handleBlur}
+              className={errors.crmDate ? 'nn-input-invalid' : undefined}
+              aria-invalid={errors.crmDate ? true : undefined}
+              aria-describedby={
+                errors.crmDate ? 'crmDate-error' : undefined
+              }
             />
+            {errors.crmDate && (
+              <span id="crmDate-error" className="nn-form-error" role="alert">
+                {errors.crmDate}
+              </span>
+            )}
           </div>
         </div>
 
@@ -204,9 +411,24 @@ export default function ContactForm() {
             name="notes"
             value={formData.notes}
             onChange={handleChange}
+            onBlur={handleBlur}
             rows={4}
+            maxLength={2000}
             placeholder="Enter any additional notes or message"
+            className={errors.notes ? 'nn-input-invalid' : undefined}
+            aria-invalid={errors.notes ? true : undefined}
+            aria-describedby={
+              errors.notes ? 'notes-error notes-count' : 'notes-count'
+            }
           />
+          {errors.notes && (
+            <span id="notes-error" className="nn-form-error" role="alert">
+              {errors.notes}
+            </span>
+          )}
+          <span id="notes-count" className="nn-form-hint" aria-live="polite">
+            {formData.notes.length} / 2000
+          </span>
         </div>
 
         {submitStatus.type && (

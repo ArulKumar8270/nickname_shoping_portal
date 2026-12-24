@@ -85,14 +85,13 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/images/logo.png", type: "image/png" },
-      { url: "/images/logo.png", sizes: "32x32", type: "image/png" },
-      { url: "/images/logo.png", sizes: "16x16", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.svg", sizes: "any", type: "image/svg+xml" },
     ],
     apple: [
-      { url: "/images/logo.png", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
     ],
-    shortcut: "/images/logo.png",
+    shortcut: "/icon.svg",
   },
 };
 
@@ -109,9 +108,9 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
         
         {/* Favicon */}
-        <link rel="icon" href="/images/logo.png" type="image/png" />
-        <link rel="shortcut icon" href="/images/logo.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/images/logo.png" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="shortcut icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/icon.svg" />
         
         {/* Bootstrap CSS (CDN – NO CONFLICT) */}
         <link
@@ -128,7 +127,7 @@ export default function RootLayout({
               "@type": "Organization",
               name: "NickName Infotech",
               url: process.env.NEXT_PUBLIC_SITE_URL || "https://nicknameinfo.net",
-              logo: `${process.env.NEXT_PUBLIC_SITE_URL || "https://nicknameinfo.net"}/images/logo.png`,
+              logo: `${process.env.NEXT_PUBLIC_SITE_URL || "https://nicknameinfo.net"}/icon.svg`,
               description: "Build, manage, and grow your online business with a powerful, easy-to-use commerce platform.",
               sameAs: [
                 // Add your social media links here
@@ -167,6 +166,59 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable}`}
       >
         {children}
+
+        <div className="nn-float-contact" aria-label="Quick contact">
+          <a
+            className="nn-float-btn nn-float-whatsapp"
+            href="https://wa.me/918270564998"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat on WhatsApp"
+            title="WhatsApp"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M12 2a9.5 9.5 0 0 0-8.2 14.3L3 22l5.9-1.5A9.5 9.5 0 1 0 12 2Zm0 17.4c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.5.9.9-3.4-.2-.4A7.9 7.9 0 1 1 12 19.4Z"
+                fill="currentColor"
+                opacity="0.9"
+              />
+              <path
+                d="M9.2 7.8c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.2.3-.9.9-.9 2.1 0 1.2.9 2.4 1.1 2.6.1.2 1.7 2.7 4.3 3.6 2.1.7 2.5.5 3 .5.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.6.2l-.6.8c-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1.1-.7-.6-1.1-1.4-1.2-1.6-.1-.2 0-.3.1-.4l.4-.4c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4l-.7-1.8Z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+
+          <a
+            className="nn-float-btn nn-float-phone"
+            href="tel:+918270564998"
+            aria-label="Call 8270564998"
+            title="Call"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M6.6 10.7c1.3 2.6 4 5.3 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.7 3.8.7.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11 21 3 13 3 3c0-.6.4-1 1-1h3.8c.6 0 1 .4 1 1 0 1.3.2 2.6.7 3.8.1.4 0 .8-.2 1.1l-2.2 2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+        </div>
 
         {/* Bootstrap JS (Required for Navbar / Collapse) */}
         <Script

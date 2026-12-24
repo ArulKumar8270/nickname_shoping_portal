@@ -27,7 +27,7 @@ export default function Home() {
               <a href="#contact" className="nn-btn-primary" aria-label="Create your online store">
                 Create Your Store
               </a>
-              <a href="#admin" className="nn-btn-secondary" aria-label="View admin dashboard demo">
+              <a href="#contact" className="nn-btn-secondary" aria-label="View admin dashboard demo">
                 View Admin Demo
               </a>
             </div>
@@ -45,20 +45,26 @@ export default function Home() {
               width={800}
               height={600}
             /> */}
-            <img 
-              src="/images/Gphone1.jpg" 
-              alt="NickName Commerce Mobile App - Access your store on the go" 
-              className="nn-phone"
-              loading="lazy"
-              width={400}
-              height={600}
-            />
+             <ContactForm />
           </div>
         </div>
       </section>
 
 
 
+
+      {/* FEATURES SECTION END */}
+
+      {/* CONTACT FORM SECTION */}
+      <section className="nn-contact-section" id="contact">
+        <div className="nn-contact-container">
+          <div className="nn-contact-header">
+            <span className="nn-contact-tag">Get in Touch</span>
+            <h2>Please fill out the form below and we'll get back to you as soon as possible.</h2>
+          </div>
+          <ContactForm />
+        </div>
+      </section>
 
 
       {/* HERO SEC END */}
@@ -75,7 +81,7 @@ export default function Home() {
               <span className="highlight">never sleeps</span><span className="dot">.</span>
             </h2>
 
-            <a href="#get-started" className="nn-outline-btn">
+            <a href="#contact" className="nn-outline-btn">
               Build an online store today →
             </a>
           </div>
@@ -273,7 +279,7 @@ export default function Home() {
           </div>
         </div>
         <div className="sell-footer">
-          <button aria-label="Start creating your online store">Create a store</button>
+          <a href="#contact" className="nn-btn-primary" aria-label="Start creating your online store">Create a store</a>
         </div>
       </section>
 
@@ -356,19 +362,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FEATURES SECTION END */}
 
-      {/* CONTACT FORM SECTION */}
-      <section className="nn-contact-section" id="contact">
-        <div className="nn-contact-container">
-          <div className="nn-contact-header">
-            <span className="nn-contact-tag">Get in Touch</span>
-            <h2>Contact Us</h2>
-            <p>Fill out the form below and we'll get back to you as soon as possible.</p>
-          </div>
-          <ContactForm />
-        </div>
-      </section>
+      {/* FAQ SECTION END */}
 
 
       {/* FAQ SECTION */}
@@ -423,9 +418,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ SECTION END */}
-
-
 
       {/* CONTACT FORM SECTION END */}
 
@@ -441,10 +433,9 @@ export default function Home() {
             What better day to start doing <br />
             business with the internet?
           </h2>
-
-          <button className="nn-cta-btn" aria-label="Create your online store now">
+          <a href="https://nicknameportal.shop/" className="nn-cta-btn" aria-label="Create your online store now" target="">
             Create a store
-          </button>
+          </a>
 
         </div>
       </section>
